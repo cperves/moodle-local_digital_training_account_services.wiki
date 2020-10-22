@@ -79,6 +79,41 @@ sudo -u www-data /usr/bin/php /var/www/unistra/local/digital_training_account_se
   * maximum events returned by moodle
   * if moodle patch MDL-59650 is applied then and only then you can put 0 as unlimited
 * let other settings as default
+### local user_identity_checker
+you'll need this plugin if you have to connect "external moodles" into Panorama application
+
+* External moodles are technically moodles where a given user authentify with a potentially different username since authentication systems are differents
+* Then user must confirm is remote external moodle username by connecting to the targetted external moodle and check the confirm checkbox
+* This will enable Panorama to get the right and sure username for the external moodle
+  
+#### Panorama certificate generation
+In Panorama administration interface, under config, certificate generation dic is available
+```bash
+ssh-keygen -t rsa -b 4096 -m PEM -f jwt-panorama-registration.key
+# leave password as blank
+openssl rsa -in jwt-panorama-registration.key -pubout -outform PEM -out jwt-panorama-registration.key.pub
+``` 
+With these two generated keys fill in Panorama values under config: 
+* DASHBOARD_PUBLIC_KEY 
+* DASHBOARD_PRIVATE_KEY 
+
+#### Generate certificate for the targetted external moodle 
+To be done for each external moodles
+```bash
+ssh-keygen -t rsa -b 4096 -m PEM -f jwt-moodle-registration.key
+# leave password as blank
+
+openssl rsa -in jwt-panorama-registration.key -pubout -outform PEM -out jwt-moodle-registration.key.pub
+```
+#### Prepare the connection of an external moodle
+From Panorama application administration
+* create a new organisation
+* create a moodle instance 
+  * fill the moodle token with _moodle_token_
+  * enter the external moodle public key -> jwt-moodle-registration.key.pub content
+
+#### Add autorised Panorama board in the external moodle
+
 
 
 
