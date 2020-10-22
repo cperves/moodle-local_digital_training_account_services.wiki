@@ -25,7 +25,7 @@ donload and install in given directory
 * or via cli moodle command line
 ```bash
 php /moodle_path/admin/cli/upgrade.php
-
+```
 ## Activate plugins
 * From Moodle web administration
 * Site administration ->  Plugins ->  Logging ->  Manage log stores
