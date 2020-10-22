@@ -113,6 +113,13 @@ From Panorama application administration
   * enter the external moodle public key -> jwt-moodle-registration.key.pub content
 
 #### Add autorised Panorama board in the external moodle
+* In moodle web administration
+* Site administration -> Plugins -> Local plugins -> user identity checker local plugin -> External dashboards admin -> External dashboards admin
+* Add a Panorama  Dashboard
+  * url of the dashboard
+  * DASHBOARD_PUBLIC_KEY
+
+Panorama and external Moodle will then be able to communicate with JWT sessions.
 
 
 
