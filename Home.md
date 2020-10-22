@@ -21,8 +21,8 @@ donload and install in given directory
   * in /moodle_path/local/
 
 ## Launch moodle upgrade
-* via moodle web administration
-* or via cli moodle command line
+* From moodle web administration
+* or with cli moodle command line
 ```bash
 php /moodle_path/admin/cli/upgrade.php
 ```
@@ -39,7 +39,7 @@ php /moodle_path/admin/cli/upgrade.php
 * check metadatacontext_module | metadataenabled setting
 * uncheck coursemodulehookenabled -> this will prevent metadata settings in the course form edition
 * add metadatas
-  * via moodle cli command
+  * With moodle cli command line
 ```shell script
 ssh -A root@mdl35-w1-pprd.di.unistra.fr
 sudo -u www-data /usr/bin/php /var/www/unistra/local/metadata_tools/cli/add_metadata_category.php --category=poc --contextlevel=70 --sortorder=0
@@ -57,19 +57,19 @@ sudo -u www-data /usr/bin/php /var/www/unistra/local/metadata_tools/cli/add_meta
 
 ```
   * add default metadatas values
-    * via moodle web administration
+    * From moodle web administration
     * Site administration -> Plugins -> Activity modules -> Module metadata
 
 ### local digital training account services
 #### Webservices settings
-* install all the necessary via moodle cli command  line tool
+* install all the necessary with moodle cli command line
 ```bash
 sudo -u www-data /usr/bin/php /var/www/unistra/local/digital_training_account_services/cli/install_ws.php
 ```
 * These will create
   * an external webservice
   * a digital_training_account_services_user user with correct role(digital_training_account_services_ws) and all necessary capabilities to run wsdigitaltrainingaccountservice webservice 
-* Via moodle generate a token for the created user and the wsdigitaltrainingaccountservice webservice
+* From moodle eb administration generate a token for the created user and the wsdigitaltrainingaccountservice webservice
 * keep this _moodle_token_ in mind for Panorama setting
 #### Plugin settings
 * In moodle web administration
