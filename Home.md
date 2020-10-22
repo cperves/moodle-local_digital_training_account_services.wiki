@@ -60,6 +60,25 @@ sudo -u www-data /usr/bin/php /var/www/unistra/local/metadata_tools/cli/add_meta
     * via moodle web administration
     * Site administration -> Plugins -> Activity modules -> Module metadata
 
-### local digital training account service
+### local digital training account services
+#### Webservices settings
+* install all the necessary via moodle cli command  line tool
+```bash
+sudo -u www-data /usr/bin/php /var/www/unistra/local/digital_training_account_services/cli/install_ws.php
+```
+* These will create
+  * an external webservice
+  * a digital_training_account_services_user user with correct role(digital_training_account_services_ws) and all necessary capabilities to run wsdigitaltrainingaccountservice webservice 
+* Via moodle generate a token for the created user and the wsdigitaltrainingaccountservice webservice
+* keep this _moodle_token_ in mind for Panorama setting
+#### Plugin settings
+* In moodle web administration
+* Site administration -> Plugins -> Local plugins -> local digital training account services
+* set local_digital_training_account_services | unloggedasnew : this will considerer all the previous courses and actions as new in the Panorama board
+* set local_digital_training_account_services | calendarlimitnumber as 200
+  * maximum events returned by moodle
+  * if moodle patch MDL-59650 is applied then and only then you can put 0 as unlimited
+* let other settings as default
 
- 
+
+
