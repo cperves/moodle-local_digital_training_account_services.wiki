@@ -20,3 +20,46 @@ donload and install in given directory
   * local plugin for authorisation agreement only if you have external moodle to connect to from Panorama
   * in /moodle_path/local/
 
+## Launch moodle upgrade
+* via moodle web administration
+* or via cli moodle command line
+```bash
+php /moodle_path/admin/cli/upgrade.php
+
+## Activate plugins
+* From Moodle web administration
+* Site administration ->  Plugins ->  Logging ->  Manage log stores
+* activate the 2 following plugins
+  * last updated course module log store
+  * last viewed course module log store
+
+## Plugin Settings
+### local metadatas
+* Site administration -> Plugins -> Local plugins -> Metadata
+* check metadatacontext_module | metadataenabled setting
+* uncheck coursemodulehookenabled -> this will prevent metadata settings in the course form edition
+* add metadatas
+  * via moodle cli command
+```shell script
+ssh -A root@mdl35-w1-pprd.di.unistra.fr
+sudo -u www-data /usr/bin/php /var/www/unistra/local/metadata_tools/cli/add_metadata_category.php --category=poc --contextlevel=70 --sortorder=0
+
+# keep the returned id for next command 
+, the metadata catagory was created and it's it id. local metadata category created with id 1 = previous_categoryid
+
+sudo -u www-data /usr/bin/php /var/www/unistra/local/metadata_tools/cli/add_metadata_field.php --category=previous_categoryid --field="eolepositioning" --dname="Positioning tests" --contextlevel=70 --datatype=checkbox --sortorder=0
+
+sudo -u www-data /usr/bin/php /var/www/unistra/local/metadata_tools/cli/add_metadata_field.php --category=previous_categoryid --field="eoleinstitution" --dname=Institution --contextlevel=70 --datatype=text --sortorder=0
+
+sudo -u www-data /usr/bin/php /var/www/unistra/local/metadata_tools/cli/add_metadata_field.php --category=previous_categoryid --field="eoledomain" --dname=Domain --contextlevel=70 --datatype=menu --sortorder=0 --param1="Mathematics\r\nLiterature\r\nBiology\r\nInformatic\r\nHistory"
+
+sudo -u www-data /usr/bin/php /var/www/unistra/local/metadata_tools/cli/add_metadata_field.php --category=previous_categoryid --field="eolelevel" --dname=Level --contextlevel=70 --datatype=menu --sortorder=0 --param1="L1\r\nL2\r\nL3\r\nM1\r\nM2"
+
+```
+  * add default metadatas values
+    * via moodle web administration
+    * Site administration -> Plugins -> Activity modules -> Module metadata
+
+### local digital training account service
+
+ 
